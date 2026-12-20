@@ -17,3 +17,7 @@ The exporter will only need permission to list and read metadata. Secret values,
 Keep the implementation small. Use the Go standard library for HTTP, configuration, scheduling and logging, and the official Prometheus Go client for metrics.
 
 Use fictitious paths and addresses in examples, tests and issues. Keep deployment settings and credentials out of this repository.
+
+## Licence
+
+[Apache License 2.0](LICENSE).
