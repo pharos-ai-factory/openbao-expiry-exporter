@@ -1,0 +1,51 @@
+groups:
+  - name: openbao-expiry
+    rules:
+      - alert: OpenBaoExpiryExporterDown
+        expr: up{job="openbao-expiry"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Prometheus cannot scrape the expiry exporter on {{ $labels.instance }}'
+
+      - alert: OpenBaoExpiryCollectionFailed
+        expr: openbao_expiry_collection_success == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'OpenBao metadata collection is failing on {{ $labels.instance }}'
+
+      # Allow two missed scans at the default six-hour interval.
+      - alert: OpenBaoExpiryInventoryStale
+        expr: time() - openbao_expiry_last_success_timestamp_seconds > 13 * 3600
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'No complete inventory in the past 13 hours on {{ $labels.instance }}'
+
+      - alert: OpenBaoExpiryMetadataInvalid
+        expr: openbao_expiry_metadata_errors > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: '{{ $value }} entries have invalid expiry metadata on {{ $labels.instance }}'
+
+      - alert: OpenBaoCredentialExpiring
+        expr: 0 < (openbao_expiry_timestamp_seconds - time()) < 30 * 86400
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Credential {{ $labels.id }} expires within 30 days'
+
+      - alert: OpenBaoCredentialExpired
+        expr: openbao_expiry_timestamp_seconds <= time()
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Credential {{ $labels.id }} has expired'
