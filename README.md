@@ -94,7 +94,17 @@ Load [examples/alerts.yml](examples/alerts.yml) through Prometheus `rule_files`.
 - OpenBao reports an empty directory as a `LIST` response with HTTP 404 and an empty errors array. This counts as an empty directory. Check the inventory count when adding a path.
 - Scans run serially with a five-minute deadline, a 15-second request timeout, a 4 MiB response limit, up to 10,000 requests and at most 32 directory levels below each configured root. Exceeding a limit fails the scan.
 
-## Container
+## Releases
+
+[GitHub releases](https://github.com/pharos-ai-factory/openbao-expiry-exporter/releases) include Linux AMD64 and ARM64 binaries, `SHA256SUMS` and the multi-platform image digest. Use the digest from the release notes to pin a deployment.
+
+```sh
+docker pull ghcr.io/pharos-ai-factory/openbao-expiry-exporter:v0.1.0
+```
+
+To publish a release, push a new `vMAJOR.MINOR.PATCH` tag on a commit from `main`. The [release workflow](.github/workflows/release.yml) reruns CI, publishes one versioned image with a software bill of materials, attests its digest and extracts both binaries from that image. It leaves existing version tags intact.
+
+## Local container build
 
 ```sh
 docker build -t openbao-expiry-exporter:local .
