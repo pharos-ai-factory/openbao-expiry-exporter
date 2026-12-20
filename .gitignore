@@ -1,0 +1,20 @@
+# Go build and test output
+/openbao-expiry-exporter
+/bin/
+*.test
+coverage.out
+coverage.html
+
+# Local configuration and credentials
+/config.json
+.env
+.env.*
+!.env.example
+/secrets/
+*.key
+*.pem
+*.token
+openbao-token
+.bao-token
+
+.DS_Store

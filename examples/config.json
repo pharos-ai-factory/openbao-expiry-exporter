@@ -1,0 +1,12 @@
+{
+  "openbao_address": "https://openbao.example.com:8200",
+  "token_file": "/run/secrets/openbao-token",
+  "ca_file": "/etc/ssl/openbao-ca.crt",
+  "listen_address": "127.0.0.1:9835",
+  "collection_interval": "6h",
+  "expiration_field": "expires_at",
+  "paths": [
+    "it/certificates",
+    "it/tokens"
+  ]
+}
